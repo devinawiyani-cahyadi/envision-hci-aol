@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eNVision - Order</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <a href="index.html">eNVision</a>
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="product.html">Product</a>
+            <a href="reward.html">Rewards</a>
+            <a href="about.html">About</a>
+            <a href="order.html" class="active">Order</a>
+        </nav>
+    </header>
+
+    <section class="banner">
+        <h1>Place Your Order</h1>
+        <p>
+            Complete the form below and our team
+            will confirm your order within 24 hours.
+        </p>
+    </section>
+
+    <section class="order">
+        <div class="orderContainer">
+          
+            <div class="formBox">
+                <form id="orderForm">
+                    
+                    <div class="formGroup">
+                        <label for="name">Full Name</label>
+                        <input 
+                            type="text"
+                            id="name"
+                            placeholder="Enter your full name"
+                        >
+                    </div>
+
+                    <div class="formGroup">
+                        <label for="email">Email</label>
+                        <input 
+                            type="email"
+                            id="email"
+                            placeholder="your@gmail.com"
+                        >
+                    </div>
+                  
+                    <div class="formGroup">
+                        <label for="product">
+                            Select Product
+                        </label>
+                        <select id="product">
+                            <option value="">
+                                Choose Product
+                            </option>
+                            <option value="2700000">
+                                Classic Edge
+                            </option>
+                            <option value="2850000">
+                                Noir Titanium
+                            </option>
+                            <option value="1800000">
+                                Aurora Frame
+                            </option>
+                            <option value="2400000">
+                                Celeste Tortoise
+                            </option>
+                            <option value="2250000">
+                                VisionPro X
+                            </option>
+                            <option value="3750000">
+                                Vista Rimless
+                            </option>
+                        </select>
+                    </div>
+                   
+                    <div class="formGroup">
+                        <label for="service">
+                            Service Option
+                        </label>
+                        <select id="service">
+                            <option value="">
+                                Choose Service
+                            </option>
+                            <option value="0">
+                                Frame only
+                            </option>
+                            <option value="250000">
+                                Frame + Standard Lens
+                            </option>
+                            <option value="550000">
+                                Full Eye Check + Frame
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="formGroup">
+                        <label>
+                            Payment Method
+                        </label>
+                        <div class="radioGroup">
+                            <label class="radioItem">
+                                <input 
+                                    type="radio"
+                                    name="payment"
+                                    value="transfer"
+                                >
+                                Transfer
+                            </label>
+                            <label class="radioItem">
+                                <input 
+                                    type="radio"
+                                    name="payment"
+                                    value="cash"
+                                >
+                                Cash
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="formGroup">
+                        <label>Add-ons</label>
+                        <div class="checkboxGroup">
+
+                            <label class="addonItem">
+                                <span class="addonLeft">
+                                    <input 
+                                        type="checkbox"
+                                        class="addonCheck"
+                                        value="120000"
+                                    >
+                                    Anti Blue Light
+                                </span>
+                                <span class="addonPrice">
+                                    + Rp120.000
+                                </span>
+                            </label>
+
+                            <label class="addonItem">
+                                <span class="addonLeft">
+                                    <input 
+                                        type="checkbox"
+                                        class="addonCheck"
+                                        value="85000"
+                                    >
+                                    Premium Case
+                                </span>
+                                <span class="addonPrice">
+                                    + Rp85.000
+                                </span>
+                            </label>
+                           
+                            <label class="addonItem">
+                                <span class="addonLeft">
+                                    <input 
+                                        type="checkbox"
+                                        class="addonCheck"
+                                        value="95000"
+                                    >
+                                    UV Protection
+                                </span>
+                                <span class="addonPrice">
+                                    + Rp95.000
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="formGroup">
+                        <label for="note">
+                            Additional Notes
+                        </label>
+                        <textarea 
+                            id="note"
+                            placeholder="Example: Please prepare my order before Friday evening."
+                        ></textarea>
+                    </div>
+
+                    <div class="termsBox">
+                        <input 
+                            type="checkbox"
+                            id="terms"
+                        >
+                        <label for="terms">
+                            I agree to the terms and conditions
+                        </label>
+                    </div>
+
+
+                    <p id="errorMssg"></p>
+
+                    <button 
+                        type="submit"
+                        class="submitBtn"
+                    >
+                        Submit Order
+                    </button>
+                </form>
+            </div>
+
+            <div class="summaryBox">
+                <h2>Order Summary</h2>
+
+                <div class="summaryItem">
+                    <span>Product</span>
+                    <span id="productSummary">
+                        Not selected yet
+                    </span>
+                </div>
+
+                <div class="summaryItem">
+                    <span>Service</span>
+                    <span id="serviceSummary">
+                        Not selected yet
+                    </span>
+                </div>
+
+                <div class="summaryItem">
+                    <span>Add-ons</span>
+                    <span id="addonSummary">
+                        None
+                    </span>
+                </div>
+
+                <div class="summaryDivider"></div>
+                <div class="summaryTotal">
+                    <span>Total</span>
+                    <span id="totalSummary">
+                        Rp0
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>eNVision</h3>
+                <p>
+                    Designed with precision,
+                    crafted for your vision.
+                </p>
+            </div>
+            <div class="footer-section">
+                <h4>Navigation</h4>
+                <a href="index.html">Home</a>
+                <a href="product.html">Product</a>
+                <a href="reward.html">Rewards</a>
+                <a href="about.html">About</a>
+                <a href="order.html">Order</a>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>info@envision.com</p>
+                <p>Jakarta, Indonesia</p>
+            </div>
+        </div>
+        <p class="copyright">
+            © 2026 eNVision
+        </p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
